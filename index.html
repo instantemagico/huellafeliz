@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="Huella Feliz: descubre productos para perros y gatos. Todo lo que sus patitas necesitan.">
+
+  <meta name="theme-color" content="#dceeff">
+
+  <title>Huella Feliz | Productos para mascotas</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <!-- CABECERA -->
+  <header class="site-header">
+    <div class="container header-content">
+
+      <a class="brand" href="#inicio" aria-label="Huella Feliz, inicio">
+        <span class="brand-icon" aria-hidden="true">🐾</span>
+        <span>Huella Feliz</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-i18n="navHome">Inicio</a>
+        <a href="#productos" data-i18n="navProducts">Productos</a>
+        <a href="#nosotros" data-i18n="navAbout">Nosotros</a>
+        <a href="#contacto" data-i18n="navContact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="visually-hidden" for="languageSelect">
+          Seleccionar idioma
+        </label>
+
+        <select id="languageSelect" class="language-select">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mainNav">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+
+        <div class="hero-text">
+          <span class="eyebrow" data-i18n="heroEyebrow">
+            PARA LOS QUE TIENEN PATITAS
+          </span>
+
+          <h1 data-i18n="heroTitle">
+            Todo lo que sus patitas necesitan.
+          </h1>
+
+          <p data-i18n="heroDescription">
+            Descubre productos para consentir a tus mejores amigos.
+          </p>
+
+          <a href="#productos" class="button button-primary"
+             data-i18n="heroButton">
+            Ver productos
+          </a>
+        </div>
+
+        <div class="hero-decoration" aria-hidden="true">
+          <span>🐶</span>
+          <span>🐱</span>
+          <span class="hero-paw">🐾</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="products-section section" id="productos">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="productsEyebrow">
+            NUESTRO CATÁLOGO
+          </span>
+
+          <h2 data-i18n="productsTitle">
+            Encuentra sus favoritos
+          </h2>
+
+          <p data-i18n="productsDescription">
+            Explora nuestros productos para perros y gatos.
+          </p>
+        </div>
+
+        <!-- BUSCADOR Y FILTROS -->
+        <div class="catalog-controls">
+
+          <div class="search-group">
+            <label for="searchInput" data-i18n="searchLabel">
+              Buscar productos
+            </label>
+
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Escribe un producto..."
+              data-i18n-placeholder="searchPlaceholder">
+          </div>
+
+          <div class="filter-group">
+            <label for="categoryFilter" data-i18n="categoryLabel">
+              Categoría
+            </label>
+
+            <select id="categoryFilter">
+              <option value="all" data-i18n="allCategories">
+                Todas las categorías
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortFilter" data-i18n="sortLabel">
+              Ordenar por
+            </label>
+
+            <select id="sortFilter">
+              <option value="default" data-i18n="sortDefault">
+                Orden original
+              </option>
+              <option value="price-asc" data-i18n="sortPriceAsc">
+                Precio: menor a mayor
+              </option>
+              <option value="price-desc" data-i18n="sortPriceDesc">
+                Precio: mayor a menor
+              </option>
+              <option value="name-asc" data-i18n="sortName">
+                Nombre
+              </option>
+            </select>
+          </div>
+
+        </div>
+
+        <p
+          class="results-count"
+          id="resultsCount"
+          aria-live="polite">
+        </p>
+
+        <!-- JAVASCRIPT INSERTARÁ AQUÍ LOS PRODUCTOS -->
+        <div
+          class="products-grid"
+          id="productsGrid"
+          aria-live="polite">
+        </div>
+
+        <p class="empty-message" id="emptyMessage" hidden
+           data-i18n="emptyMessage">
+          No encontramos productos con esos criterios.
+        </p>
+
+        <p class="example-notice" data-i18n="exampleNotice">
+          Los productos y precios marcados como EJEMPLO son ficticios
+          y se utilizan únicamente para demostrar el funcionamiento
+          de esta tienda.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- FILOSOFÍA DE MARCA -->
+    <section class="about-section section" id="nosotros">
+      <div class="container about-content">
+
+        <div class="about-symbol" aria-hidden="true">
+          🐕 🐈
+        </div>
+
+        <div class="about-text">
+          <span class="eyebrow" data-i18n="aboutEyebrow">
+            NUESTRA FILOSOFÍA
+          </span>
+
+          <h2 data-i18n="aboutTitle">
+            Su felicidad también es la nuestra.
+          </h2>
+
+          <p data-i18n="aboutDescription">
+            En Huella Feliz creemos que nuestras mascotas merecen
+            cariño, atención y productos que acompañen sus momentos
+            especiales.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact-section section" id="contacto">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="contactEyebrow">
+            ESTAMOS PARA AYUDARTE
+          </span>
+
+          <h2 data-i18n="contactTitle">
+            Contacta con Huella Feliz
+          </h2>
+
+          <p data-i18n="contactDescription">
+            ¿Tienes alguna pregunta? Nos encantará ayudarte.
+          </p>
+        </div>
+
+        <div class="contact-panel">
+
+          <form id="contactForm">
+
+            <div class="form-group">
+              <label for="contactName" data-i18n="nameLabel">
+                Tu nombre
+              </label>
+
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                autocomplete="name"
+                required
+                maxlength="80">
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail" data-i18n="emailLabel">
+                Tu correo electrónico
+              </label>
+
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                autocomplete="email"
+                required
+                maxlength="120">
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage" data-i18n="messageLabel">
+                Tu mensaje
+              </label>
+
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="5"
+                required
+                maxlength="1500"></textarea>
+            </div>
+
+            <button class="button button-primary" type="submit"
+                    data-i18n="sendMessage">
+              Preparar correo
+            </button>
+
+            <p id="contactStatus" class="form-status" aria-live="polite"></p>
+
+            <p class="form-note" data-i18n="contactNote">
+              Este formulario prepara un correo en tu aplicación
+              de correo. No envía ni almacena mensajes en un servidor.
+            </p>
+
+          </form>
+
+          <div class="whatsapp-panel">
+            <span class="whatsapp-icon" aria-hidden="true">✉</span>
+
+            <h3 data-i18n="whatsappTitle">
+              ¿Prefieres WhatsApp?
+            </h3>
+
+            <p data-i18n="whatsappDescription">
+              Puedes preparar una consulta para enviarla por WhatsApp.
+            </p>
+
+            <button
+              type="button"
+              class="button button-whatsapp"
+              id="contactWhatsApp"
+              disabled
+              data-i18n="whatsappPending">
+              WhatsApp pendiente de configurar
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+
+      <div>
+        <a class="footer-brand" href="#inicio">
+          🐾 Huella Feliz
+        </a>
+
+        <p data-i18n="footerSlogan">
+          Todo lo que sus patitas necesitan.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#productos" data-i18n="navProducts">Productos</a>
+        <a href="#contacto" data-i18n="navContact">Contacto</a>
+      </div>
+
+      <div class="affiliate-disclosure">
+        <strong data-i18n="affiliateTitle">
+          Divulgación de afiliados
+        </strong>
+
+        <p data-i18n="affiliateDescription">
+          Algunos enlaces pueden ser enlaces de afiliado.
+          Si realizas una compra a través de ellos, podríamos
+          recibir una comisión sin costo adicional para ti.
+        </p>
+      </div>
+
+      <p class="copyright">
+        © <span id="currentYear"></span> Huella Feliz.
+        <span data-i18n="rights">Todos los derechos reservados.</span>
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
